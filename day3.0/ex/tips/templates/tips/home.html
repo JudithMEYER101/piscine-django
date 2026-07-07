@@ -1,0 +1,65 @@
+{% extends "tips/base.html" %}
+
+{% block content %}
+    <h1>Life Pro Tips</h1>
+
+    {% if user.is_authenticated %}
+        <h2>Create a tip</h2>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% for field in tip_form %}
+                <p>
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div>
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </p>
+            {% endfor %}
+
+            <button type="submit">Create tip</button>
+        </form>
+    {% endif %}
+
+    <h2>All tips</h2>
+
+    {% for tip in tips %}
+        <article>
+            <p>{{ tip.content }}</p>
+            <p>Author: {{ tip.author.username }}</p>
+            <p>Date: {{ tip.created_at }}</p>
+
+            <p>Upvotes: {{ tip.upvote_count }}</p>
+            <p>Downvotes: {{ tip.downvote_count }}</p>
+
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'upvote_tip' tip.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Upvote</button>
+                </form>
+
+                {% if user == tip.author or user.can_downvote_tip %}
+                    <form method="post" action="{% url 'downvote_tip' tip.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Downvote</button>
+                    </form>
+                {% endif %}
+
+                {% if user == tip.author or user.can_delete_tip %}
+                    <form method="post" action="{% url 'delete_tip' tip.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </article>
+        <hr>
+    {% empty %}
+        <p>No tips yet.</p>
+    {% endfor %}
+{% endblock %}
