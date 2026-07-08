@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Articles{% endblock %}</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        .navbar {
+            border-radius: 3px;
+        }
+
+        .navbar-brand {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            height: 50px;
+        }
+
+        .navbar-brand .glyphicon {
+            font-size: 18px;
+            line-height: 20px;
+        }
+
+        .navbar-nav > li > a {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            line-height: 20px;
+        }
+
+        .navbar-text {
+            margin-top: 15px;
+            margin-bottom: 15px;
+            line-height: 20px;
+        }
+
+        .navbar-form {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .navbar-btn {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid">
+
+    <p class="text-right">
+        <a href="#">Passer en français</a>
+    </p>
+
+    <div class="page-header">
+        <h1>
+            Articles
+            <small>Share your writings</small>
+        </h1>
+    </div>
+
+    <nav class="navbar navbar-inverse">
+        <div class="container-fluid">
+
+            <div class="navbar-header">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <span class="glyphicon glyphicon-book"></span>
+                </a>
+            </div>
+
+            <ul class="nav navbar-nav">
+                <li>
+                    <a href="{% url 'articles' %}">Articles</a>
+                </li>
+
+                {% if user.is_authenticated %}
+                    <li>
+                        <a href="{% url 'favourites' %}">Favourites</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'publications' %}">Publications</a>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'register' %}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            {% if user.is_authenticated %}
+
+                <form
+                    class="navbar-form navbar-right"
+                    method="post"
+                    action="{% url 'logout' %}"
+                >
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        class="btn btn-link navbar-btn"
+                    >
+                        Logout
+                    </button>
+                </form>
+
+                <p class="navbar-text navbar-right">
+                    Logged as {{ user.username }}
+                </p>
+
+            {% else %}
+
+                <form
+                    class="navbar-form navbar-right"
+                    method="post"
+                    action="{% url 'login' %}"
+                    novalidate
+                >
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        {{ menu_login_form.username }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ menu_login_form.password }}
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-default"
+                    >
+                        Login
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+</body>
+</html>

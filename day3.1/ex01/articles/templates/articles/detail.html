@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ article.title }}</title>
+</head>
+<body>
+    <p><a href="{% url 'articles' %}">Back to articles</a></p>
+
+    <h1>{{ article.title }}</h1>
+
+    <p>Author: {{ article.author.username }}</p>
+    <p>Created: {{ article.created }}</p>
+    <p>Synopsis: {{ article.synopsis }}</p>
+
+    <h2>Content</h2>
+    {{ article.content|linebreaks }}
+</body>
+</html>

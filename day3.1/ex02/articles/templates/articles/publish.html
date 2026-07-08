@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Publish</title>
+</head>
+<body>
+    <h1>Publish article</h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publish</button>
+    </form>
+
+    <p><a href="{% url 'publications' %}">Back to my publications</a></p>
+</body>
+</html>

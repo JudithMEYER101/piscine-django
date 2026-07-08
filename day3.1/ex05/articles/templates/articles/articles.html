@@ -1,0 +1,41 @@
+{% extends "articles/base.html" %}
+
+{% load i18n %}
+
+{% block title %}Last Articles{% endblock %}
+
+{% block content %}
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>{% trans "Title" %}</th>
+            <th>{% trans "Synopsis" %}</th>
+            <th>{% trans "Writer" %}</th>
+            <th>{% trans "Created" %}</th>
+            <th>{% trans "When" %}</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for article in articles %}
+            <tr>
+                <td>{{ article.title }}</td>
+                <td>{{ article.synopsis|truncatechars:200 }}</td>
+                <td>{{ article.author.username|title }}</td>
+                <td>{{ article.created }}</td>
+                <td>{{ article.created|timesince }} ago</td>
+                <td>
+                    <a class="btn btn-info" href="{% url 'article_detail' article.id %}">
+                        {% trans "Read" %}
+                    </a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">{% trans "No articles yet." %}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+<table>
+{% endblock %}

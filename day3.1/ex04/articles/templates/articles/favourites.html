@@ -1,0 +1,19 @@
+{% extends "articles/base.html" %}
+
+{% block title %}My favourites{% endblock %}
+
+{% block content %}
+<h1>My favourites</h1>
+
+<ul>
+    {% for favourite in favourites %}
+        <li>
+            <a href="{% url 'article_detail' favourite.article.id %}">
+                {{ favourite.article.title }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No favourite articles yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

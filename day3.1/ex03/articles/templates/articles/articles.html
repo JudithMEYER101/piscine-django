@@ -1,0 +1,38 @@
+{% extends "articles/base.html" %}
+
+{% block title %}Last Articles{% endblock %}
+
+{% block content %}
+<h1>Last Articles</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Created</th>
+            <th>Published since</th>
+            <th>Synopsis</th>
+            <th>Detail</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for article in articles %}
+            <tr>
+                <td>{{ article.title }}</td>
+                <td>{{ article.author.username }}</td>
+                <td>{{ article.created }}</td>
+                <td>{{ article.created|timesince }} ago</td>
+                <td>{{ article.synopsis|truncatechars:20 }}</td>
+                <td>
+                    <a href="{% url 'article_detail' article.id %}">Read</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">No articles yet.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,127 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$dummy$dummy",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "eren",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-07-08T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$dummy$dummy",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "edward",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-07-08T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$dummy$dummy",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "goku",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-07-08T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "articles.article",
+    "pk": 1,
+    "fields": {
+      "title": "The Rumbling",
+      "author": 1,
+      "created": "2026-07-08T10:00:00Z",
+      "synopsis": "The best way to get rid of evil is to erase humanity.",
+      "content": "After years of consideration and loss i've took upon myself to do the right thing no matter the cost. Who wanna join me on a journey to mass extinction"
+    }
+  },
+  {
+    "model": "articles.article",
+    "pk": 2,
+    "fields": {
+      "title": "Rumbling went wrong",
+      "author": 1,
+      "created": "2026-07-08T10:05:00Z",
+      "synopsis": "How i failed at saving humanity",
+      "content": "The plan was going great but unfortunately my friends and girlfriend at the time decided to do an intervention, long story short i might have lost my head on the way."
+    }
+  },
+  {
+    "model": "articles.article",
+    "pk": 3,
+    "fields": {
+      "title": "I did it so you don't have to (part 1)",
+      "author": 2,
+      "created": "2026-07-08T10:10:00Z",
+      "synopsis": "My brother and i try to bring our mom back, didn't get very far...",
+      "content":  "Me and my brother were orphan, we wanted our mom back so we learned every tenant of alchemy and after careful consideration got every ingredient needed to synthesize a human body. Follow me to learn how it went in the next post!"
+    }
+  },
+  {
+    "model": "articles.article",
+    "pk": 4,
+    "fields": {
+      "title": "I did it so you don't have to (part 2)",
+      "author": 2,
+      "created": "2026-07-08T10:15:00Z",
+      "synopsis": "Science is actually hard",
+      "content": "After getting every ingredient and drawing every summoning circles me and my brother tried to bring her back but the result was less than satisfactory, my 'mom' looked like a bunch of horrified meat and the universe deemed wise to steal my leg, my arm and my brother body. 3/10 stars would not do again"
+    }
+  },
+  {
+    "model": "articles.article",
+    "pk": 5,
+    "fields": {
+      "title": "Anyone has this problem?",
+      "author": 3,
+      "created": "2026-07-08T10:20:00Z",
+      "synopsis": "Fighting only leads to more fighting",
+      "content": "Okay so, since i'm a kid i fight people, not random guy's on the street i mean bad people. At first it was thief or tyranical figures but i feel like the more i fight bad guys the more even more evil and strong bad guys shows up. Now it has become ridiculous and i must fight evil god menacing the entire univers!!! I mean when does this end? Sometime i wonder: if i didn't beat the shit out of this thief and low level 'evil' guys, would the destroyer of univers have appears? Am i the problem? Need help any advice welcome :)"
+    }
+  },
+  {
+    "model": "articles.userfavouritearticle",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "article": 2
+    }
+  },
+  {
+    "model": "articles.userfavouritearticle",
+    "pk": 2,
+    "fields": {
+      "user": 1,
+      "article": 5
+    }
+  }
+]
