@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ room.name }}</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h1>{{ room.name }}</h1>
+
+    <div id="messages"></div>
+
+    <form id="chat-form">
+        <input id="message-input" type="text" autocomplete="off">
+        <button type="submit">Send</button>
+    </form>
+
+    {{ room.id|json_script:"room-id" }}
+
+    <script>
+        const roomId = JSON.parse(
+            document.getElementById("room-id").textContent
+        );
+
+        const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+
+        const socket = new WebSocket(
+            protocol + "://" + window.location.host + "/ws/chat/" + roomId + "/"
+        );
+
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            $("#messages").append(
+                $("<p>").text(data.username + ": " + data.message)
+            );
+        };
+
+        $("#chat-form").on("submit", function(event) {
+            event.preventDefault();
+
+            const input = $("#message-input");
+            const message = input.val();
+
+            socket.send(JSON.stringify({
+                "message": message
+            }));
+
+            input.val("");
+        });
+    </script>
+</body>
+</html>

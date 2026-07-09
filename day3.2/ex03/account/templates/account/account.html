@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Account</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<div id="account-container">
+
+    {% if user.is_authenticated %}
+        <div id="logged-block">
+            <p>Logged as <span id="username">{{ user.username }}</span></p>
+
+            <form id="logout-form" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        <div id="login-block" style="display: none;">
+    {% else %}
+        <div id="logged-block" style="display: none;">
+            <p>Logged as <span id="username"></span></p>
+
+            <form id="logout-form" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        <div id="login-block">
+    {% endif %}
+
+        <form id="login-form" method="post">
+            {% csrf_token %}
+
+            <div id="login-errors"></div>
+
+            {{ form.as_p }}
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    $("#login-form").on("submit", function (event) {
+        event.preventDefault();
+
+        $.ajax({
+            url: "{% url 'ajax_login' %}",
+            method: "POST",
+            data: $(this).serialize(),
+
+            success: function (response) {
+                $("#login-errors").empty();
+
+                if (response.success) {
+                    $("#username").text(response.username);
+                    $("#login-block").hide();
+                    $("#logged-block").show();
+                } else {
+                    let errors = "";
+
+                    for (let field in response.errors) {
+                        response.errors[field].forEach(function (error) {
+                            errors += "<p>" + error.message + "</p>";
+                        });
+                    }
+
+                    $("#login-errors").html(errors);
+                }
+            }
+        });
+    });
+
+    $("#logout-form").on("submit", function (event) {
+        event.preventDefault();
+
+        $.ajax({
+            url: "{% url 'ajax_logout' %}",
+            method: "POST",
+            data: $(this).serialize(),
+
+            success: function (response) {
+                if (response.success) {
+                    $("#username").text("");
+                    $("#logged-block").hide();
+                    $("#login-block").show();
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

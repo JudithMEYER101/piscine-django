@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ room.name }}</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        #chat-layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        #users-container {
+            width: 200px;
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        #messages-container {
+            width: 600px;
+        }
+
+        #messages {
+            width: 600px;
+            height: 300px;
+            border: 1px solid black;
+            padding: 10px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        #chat-form {
+            margin-top: 10px;
+        }
+
+        #message-input {
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ room.name }}</h1>
+
+    <div id="chat-layout">
+        <div id="users-container">
+            <h2>Connected users</h2>
+            <div id="users"></div>
+        </div>
+
+        <div id="messages-container">
+            <h2>Messages</h2>
+            <div id="messages"></div>
+
+            <form id="chat-form">
+                <input id="message-input" type="text" autocomplete="off">
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    {{ room.id|json_script:"room-id" }}
+
+    <script>
+        function scrollMessagesToBottom() {
+            const messages = $("#messages");
+            messages.scrollTop(messages[0].scrollHeight);
+        }
+
+        const roomId = JSON.parse(
+            document.getElementById("room-id").textContent
+        );
+
+        const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+
+        const socket = new WebSocket(
+            protocol + "://" + window.location.host + "/ws/chat/" + roomId + "/"
+        );
+
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            if (data.type === "users") {
+                $("#users").empty();
+
+                data.users.forEach(function(username) {
+                    $("#users").append(
+                        $("<p>").text(username)
+                    );
+                });
+            }
+
+            if (data.type === "message") {
+                $("#messages").append(
+                    $("<p>").text(data.username + ": " + data.message)
+                );
+
+                scrollMessagesToBottom();
+            }
+        };
+
+        $("#chat-form").on("submit", function(event) {
+            event.preventDefault();
+
+            const input = $("#message-input");
+            const message = input.val();
+
+            if (message.trim() !== "") {
+                socket.send(JSON.stringify({
+                    "message": message
+                }));
+            }
+
+            input.val("");
+        });
+    </script>
+</body>
+</html>
