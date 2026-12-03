@@ -4,10 +4,12 @@ import json
 import dewiki
 
 
-#Request id for wikipedia
-HEADERS = {
-    "User-Agent": "DjangoPiscine (student project)"
-}
+def get_headers():
+    """Request id for wikipedia"""
+
+    return {
+        "User-Agent": "DjangoPiscine (student project)"
+    }
 
 def build_filename(search):
     """ Create filename search.wiki"""
@@ -30,7 +32,9 @@ def search_wikipedia(query):
     }
 
     #request query with our url(wikipedia) parameters and headers(id)
-    response = requests.get(url, params=params, headers=HEADERS)
+    response = requests.get(
+        url, params=params, headers=get_headers()
+    )
 
     if response.status_code != 200:
         raise Exception("Error: server problem")
@@ -60,7 +64,9 @@ def get_page_content(title):
         "utf8": 1
     }
 
-    response = requests.get(url, params=params, headers=HEADERS)
+    response = requests.get(
+        url, params=params, headers=get_headers()
+    )
 
     if response.status_code != 200:
         raise Exception("Error: server problem")
@@ -86,9 +92,8 @@ def write_result(query, content):
     filename = build_filename(query)
     cleaned = dewiki.from_string(content)   #make wiki format into a readable text
 
-    file = open(filename, "w")
-    file.write(cleaned)
-    file.close()
+    with open(filename, "w", encoding="utf-8") as file:
+        file.write(cleaned)
 
 
 def request_wikipedia():
