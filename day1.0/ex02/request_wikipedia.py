@@ -17,36 +17,95 @@ def build_filename(search):
     return search.strip().replace(" ", "_") + ".wiki"
 
 
-def search_wikipedia(query):
-    """ Connect to API endspoint and search for best match to query"""
+def find_exact_title(query):
+    """Check if an article exists with the exact title."""
 
-    url = "https://fr.wikipedia.org/w/api.php"  #endpoint
+    url = "https://fr.wikipedia.org/w/api.php"
 
-    #Query parameters
     params = {
         "action": "query",
-        "list": "search", #search for article
-        "srsearch": query,  #search term (ex: chocolatine)
-        "format": "json",   #Return format
-        "utf8": 1
+        "titles": query,
+        "redirects": 1,
+        "format": "json"
     }
 
-    #request query with our url(wikipedia) parameters and headers(id)
     response = requests.get(
-        url, params=params, headers=get_headers()
+        url, params=params, headers=get_headers(), timeout=10
     )
 
     if response.status_code != 200:
         raise Exception("Error: server problem")
 
-    #Turns string into dict
+    data = json.loads(response.text)
+    pages = data.get("query", {}).get("pages", {})
+
+    for page in pages.values():
+        if "missing" not in page and "invalid" not in page:
+            return page["title"]
+
+    return None
+
+
+
+def search_wikipedia(query):
+    """Search Wikipedia and handle spelling suggestions."""
+
+    # First check if the exact article exists
+    title = find_exact_title(query)
+
+    if title is not None:
+        return title
+
+    # Otherwise, use Wikipedia's search engine
+    url = "https://fr.wikipedia.org/w/api.php"
+
+    params = {
+        "action": "query",
+        "list": "search",
+        "srsearch": query,
+        "srinfo": "totalhits|suggestion|rewrittenquery",
+        "srenablerewrites": 1,
+        "format": "json",
+        "utf8": 1
+    }
+
+    response = requests.get(
+        url, params=params, headers=get_headers(), timeout=10
+    )
+
+    if response.status_code != 200:
+        raise Exception("Error: server problem")
+
     data = json.loads(response.text)
 
-    if "query" not in data or len(data["query"]["search"]) == 0:
+    if "query" not in data:
+        raise Exception("Error: invalid query")
+
+    search_info = data["query"].get("searchinfo", {})
+    suggestion = search_info.get("suggestion")
+
+    # Search again with the corrected spelling
+    if suggestion and suggestion.lower() != query.lower():
+
+        params["srsearch"] = suggestion
+
+        response = requests.get(
+            url, params=params, headers=get_headers(), timeout=10
+        )
+
+        if response.status_code != 200:
+            raise Exception("Error: server problem")
+
+        data = json.loads(response.text)
+
+    results = data.get("query", {}).get("search", [])
+
+    if len(results) == 0:
         raise Exception("Error: no result found")
 
-    #return best matching article title
-    return data["query"]["search"][0]["title"]
+    return results[0]["title"]
+
+
 
 
 def get_page_content(title):
